@@ -13,21 +13,21 @@ const domNode = document.getElementById('root') as HTMLDivElement;
 const root = createRoot(domNode);
 
 const App = () => {
-	const [state, setState] = useState(defaultArticleState)
+	const [styleUpdate, setStyleUpdate] = useState(defaultArticleState)
 
 	return (
 		<main
 			className={clsx(styles.main)}
 			style={
 				{
-					'--font-family': state.fontFamilyOption.value,
-					'--font-size': state.fontSizeOption.value,
-					'--font-color': state.fontColor.value,
-					'--container-width': state.contentWidth.value,
-					'--bg-color': state.backgroundColor.value,
+					'--font-family': styleUpdate.fontFamilyOption.value,
+					'--font-size': styleUpdate.fontSizeOption.value,
+					'--font-color': styleUpdate.fontColor.value,
+					'--container-width': styleUpdate.contentWidth.value,
+					'--bg-color': styleUpdate.backgroundColor.value,
 				} as CSSProperties
 			}>
-			<ArticleParamsForm setState={setState}/>
+			<ArticleParamsForm setState={setStyleUpdate}/>
 			<Article />
 		</main>
 	);

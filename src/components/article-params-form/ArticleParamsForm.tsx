@@ -24,47 +24,48 @@ interface props {
 }
 
 export const ArticleParamsForm = (props: props) => {
-	const [open, setOpen] = useState(false);
+	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const [font, setFont] = useState(fontFamilyOptions[0]);
 	const [size, setSize] = useState(fontSizeOptions[0]);
 	const [color, setColor] = useState(fontColors[0]);
 	const [backColors, setBackColors] = useState(backgroundColors[0]);
 	const [widthContent, setWidthContent] = useState(contentWidthArr[0]);
 
-	function Submit(e: FormEvent) {
+	function submit(e: FormEvent) {
 		e.preventDefault();
 		props.setState({
 			fontFamilyOption: font,
 			fontSizeOption: size,
 			fontColor: color,
 			backgroundColor: backColors,
-			contentWidth: widthContent
+			contentWidth: widthContent,
 		});
 		openForm();
 	}
 
-	function Reset () {
+	function reset() {
 		props.setState(defaultArticleState);
 		openForm();
 	}
 
 	function openForm() {
-		setOpen(open ? false : true);
+		setIsMenuOpen(isMenuOpen ? false : true);
 	}
 
 	const asideRef = useRef<HTMLDivElement>(null);
 	useOutsideClickClose({
-		isOpen: open,
+		isOpen: isMenuOpen,
 		rootRef: asideRef,
-		onChange: setOpen
-	})
+		onChange: setIsMenuOpen
+	});
 
 	return (
 		<>
-			<ArrowButton isOpen={open} onClick={openForm} />
+			<ArrowButton isOpen={isMenuOpen} onClick={openForm} />
 			<aside
-				className={cn(styles.container, open ? styles.container_open : '')} ref={asideRef}>
-				<form className={styles.form} onSubmit={Submit}>
+				className={cn(styles.container, isMenuOpen ? styles.container_open : '')}
+				ref={asideRef}>
+				<form className={styles.form} onSubmit={submit}>
 					<Text size={31} uppercase family={'open-sans'} weight={800}>
 						Задайте параметры
 					</Text>
@@ -107,7 +108,12 @@ export const ArticleParamsForm = (props: props) => {
 						onChange={setWidthContent}
 					/>
 					<div className={styles.bottomContainer}>
-						<Button title='Сбросить' htmlType='reset' type='clear' onClick={Reset}/>
+						<Button
+							title='Сбросить'
+							htmlType='reset'
+							type='clear'
+							onClick={reset}
+						/>
 						<Button title='Применить' htmlType='submit' type='apply' />
 					</div>
 				</form>
